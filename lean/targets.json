@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024525-C9BE-SongCayley1221",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the linear-order species of Cayley words avoiding 1221, the middle component of Song's Problem 10.2.\n\nA word of exact rank $k$ on a finite chain of positions uses every rank in $[k]=\\{1,\\ldots,k\\}$. It avoids 1221 if there are no four positions $i<j<r<s$ with $w_i=w_s<w_j=w_r$. The only word of rank zero is the empty word.\n\nFor a parent word $v$ of length $p$, let $B_v(t)$ be the largest one-based left endpoint of an equal pair wholly within the first $t$ letters, with value zero when the prefix has no equal pair. Insert a nonempty mask of new minima and raise all the old ranks by one. If $a$ and $b$ are the first and last occupied old gaps, show that the resulting word avoids 1221 exactly when $v$ avoids 1221 and $B_v(b)\\le a$. Establish that deletion of the entire minimum fiber and this inverse insertion form a bijection that commutes with increasing relabeling of finite chains.\n\nAt an output cut $t$, let $h$ be the number of inserted minima in the prefix. Show that the new profile is the maximum of the relocated value $B_v(t-h)$ and the one-based position of the penultimate minimum in that prefix. Relocation fixes zero, and the minimum contribution is zero for $h<2$.\n\nFor each length $n$, exact rank $k$ and profile $d$, let $W_{n,k}(d)$ be the weight given by the following recursion. At rank zero the weight is one for the empty profile at length zero and zero for positive length. At rank $k+1$, sum over positive mask sizes $s\\le n$ and profiles $e$ of length $n-s$. Each summand is $W_{n-s,k}(e)$ times the number of size-$s$ masks that pass the gap test for $e$ and send $e$ to $d$. Prove that the weights count the corresponding profile fibers.\n\nForm the formal series with degree-$n$ coefficient $\\sum_{k=0}^{n}\\sum_d W_{n,k}(d)y^k/n!$. Show that every coefficient of $x^ny^k$ counts the exact-rank avoiders divided by $n!$, and that the specialization $y=1$ gives the ordinary avoidance EGF.",
+          "title": "Sebastian Song’s Problem 10.2: Cayley words avoiding 1221",
+          "value": "The natural reconstruction gives the species on every finite chain. The profile records enough information to count every exact rank recursively and determine both formal exponential generating series."
+        },
+        "zh": {
+          "statement": "确定 Song 问题 10.2 的中间子问，即避免模式 1221 的 Cayley 词所构成的线序组合种。\n\n有限全序位置集上的恰秩 $k$ 词使用字母表 $[k]=\\{1,\\ldots,k\\}$ 中的每个秩。若不存在四个位置 $i<j<r<s$ 满足 $w_i=w_s<w_j=w_r$，则该词避免 1221。空词是唯一的零秩词。\n\n对长度为 $p$ 的母词 $v$，令 $B_v(t)$ 为完全落在前 $t$ 个字母内的相等字母对中最大的左端点，位置从一开始编号。前缀没有相等字母对时取零。按非空掩码插入新最小字母，并把原字母的秩都加一。若 $a,b$ 分别为第一次和最后一次插入所占的原间隙，证明插入后的词避免 1221 当且仅当 $v$ 避免 1221 且 $B_v(b)\\le a$。证明删去全部最小字母与上述插入互为逆操作，并给出与有限链的保序重标号相容的双射。\n\n在输出切口 $t$ 处，设前缀内插入了 $h$ 个最小字母。证明新轮廓值为两者的最大值，即把 $B_v(t-h)$ 搬到输出位置后的值，以及该前缀中倒数第二个最小字母的位置。搬移保持零值，$h<2$ 时第二项取零。\n\n对长度 $n$、恰秩 $k$ 和轮廓 $d$，用递推定义权重 $W_{n,k}(d)$。零秩时，零长度的空轮廓权重为一，正长度的轮廓权重为零。秩为 $k+1$ 时，对正掩码大小 $s\\le n$ 和长度 $n-s$ 的轮廓 $e$ 求和。每一项为 $W_{n-s,k}(e)$ 乘以通过 $e$ 的间隙判据并把 $e$ 转移到 $d$ 的大小为 $s$ 的掩码数。证明该权重等于相应轮廓纤维中的词数。\n\n构造形式级数，其 $x^n$ 系数为 $\\sum_{k=0}^{n}\\sum_d W_{n,k}(d)y^k/n!$。证明每个 $x^ny^k$ 系数都等于该长度和恰秩的避免词数除以 $n!$，并且令 $y=1$ 可得到不按秩细分的指数生成函数。",
+          "title": "Sebastian Song 问题 10.2 的 1221 子问：避免模式 1221 的 Cayley 词",
+          "value": "自然重建给出任意有限链上的组合种。前缀轮廓保留了逐恰秩递推计数所需的信息，并确定按秩细分及按秩求和的两个形式指数生成函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sebastian Song"
+        ],
+        "locator": "§10.2, Problem 10.2, printed p. 21, middle component Cay(1221). Definitions 2.1–2.2 and Lemma 2.5, pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Song posed Cay(1221) in arXiv v1 and reported the length-five check in Remark 8.6. The trureturing development at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 gives the full structural recurrence and both EGF identities in Song1221.result, with the integrated proof credited to ElonSG in the repository history (315f38b7154b2e4b1c04d95d5b523d4e8095213d).",
+        "revision": "2e2bec14f6570d219dba651b5d1b67d9af73509f",
+        "sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6"
+      },
+      "state": "preparing",
+      "target_digest": "2c37f9eac3c696f46b7d01798ca83004a735bd9e1afdb080949663119f5715de"
+    }
+  }
 }
