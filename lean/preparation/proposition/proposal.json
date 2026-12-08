@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "It avoids 1221 if there are no four positions $i<j<r<s$ with $w_i=w_s<w_j=w_r$.",
+      "id": "exact_rank_domain",
+      "lean_fragment": "¬ ∃ a b c d, a < b ∧ b < c ∧ c < d ∧ w a = w d ∧ w b = w c ∧ w a < w b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish that deletion of the entire minimum fiber and this inverse insertion form a bijection that commutes with increasing relabeling of finite chains.",
+      "id": "natural_deletion",
+      "lean_fragment": "song1221NaturalDeletion ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $a$ and $b$ are the first and last occupied old gaps, show that the resulting word avoids 1221 exactly when $v$ avoids 1221 and $B_v(b)\\le a$.",
+      "id": "gap_test",
+      "lean_fragment": "song1221B v (song1221Gap m (song1221Last hs)) ≤ song1221Gap m (song1221First hs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the new profile is the maximum of the relocated value $B_v(t-h)$ and the one-based position of the penultimate minimum in that prefix.",
+      "id": "prefix_transition",
+      "lean_fragment": "max (song1221Relocate m (song1221B v (t - song1221Seen m t))) (song1221Penultimate m t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the weights count the corresponding profile fibers.",
+      "id": "profile_fiber_recurrence",
+      "lean_fragment": "song1221Weight n k d = Nat.card (Song1221Fiber k d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every coefficient of $x^ny^k$ counts the exact-rank avoiders divided by $n!$",
+      "id": "ranked_egf",
+      "lean_fragment": "(PowerSeries.coeff n song1221RankedEGF).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the specialization $y=1$ gives the ordinary avoidance EGF.",
+      "id": "ordinary_egf",
+      "lean_fragment": "PowerSeries.coeff n song1221EGF",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e2bec14f6570d219dba651b5d1b67d9af73509f",
+  "reading": {
+    "en": {
+      "contribution": "A natural minimum-deletion bijection gives a finite profile transition, a recurrence in length and exact rank, and the factorial-normalized series in every degree.",
+      "credit": "Sebastian Song posed Problem 10.2 in arXiv:2612.04388v1 and gave the length-five check in Remark 8.6. The later integrated TrureTuring Lean result is credited to ElonSG (315f38b7154b2e4b1c04d95d5b523d4e8095213d).",
+      "motivation": "Song's Problem 10.2 asks for the linear-order species of three two-letter patterns. This target determines its 1221 component.",
+      "statement": "Determine the linear-order species of Cayley words avoiding 1221, the middle component of Song's Problem 10.2.\n\nA word of exact rank $k$ on a finite chain of positions uses every rank in $[k]=\\{1,\\ldots,k\\}$. It avoids 1221 if there are no four positions $i<j<r<s$ with $w_i=w_s<w_j=w_r$. The only word of rank zero is the empty word.\n\nFor a parent word $v$ of length $p$, let $B_v(t)$ be the largest one-based left endpoint of an equal pair wholly within the first $t$ letters, with value zero when the prefix has no equal pair. Insert a nonempty mask of new minima and raise all the old ranks by one. If $a$ and $b$ are the first and last occupied old gaps, show that the resulting word avoids 1221 exactly when $v$ avoids 1221 and $B_v(b)\\le a$. Establish that deletion of the entire minimum fiber and this inverse insertion form a bijection that commutes with increasing relabeling of finite chains.\n\nAt an output cut $t$, let $h$ be the number of inserted minima in the prefix. Show that the new profile is the maximum of the relocated value $B_v(t-h)$ and the one-based position of the penultimate minimum in that prefix. Relocation fixes zero, and the minimum contribution is zero for $h<2$.\n\nFor each length $n$, exact rank $k$ and profile $d$, let $W_{n,k}(d)$ be the weight given by the following recursion. At rank zero the weight is one for the empty profile at length zero and zero for positive length. At rank $k+1$, sum over positive mask sizes $s\\le n$ and profiles $e$ of length $n-s$. Each summand is $W_{n-s,k}(e)$ times the number of size-$s$ masks that pass the gap test for $e$ and send $e$ to $d$. Prove that the weights count the corresponding profile fibers.\n\nForm the formal series with degree-$n$ coefficient $\\sum_{k=0}^{n}\\sum_d W_{n,k}(d)y^k/n!$. Show that every coefficient of $x^ny^k$ counts the exact-rank avoiders divided by $n!$, and that the specialization $y=1$ gives the ordinary avoidance EGF.",
+      "title": "Sebastian Song’s Problem 10.2: Cayley words avoiding 1221"
+    },
+    "zh": {
+      "contribution": "删去全部最小字母得到自然双射。前缀轮廓转移给出长度与恰秩递推，并确定按秩细分和求和后的指数生成函数。",
+      "credit": "Sebastian Song 在 arXiv:2612.04388v1 提出问题 10.2，并在评注 8.6 给出长度五的计数。TrureTuring 的后续 Lean 整合证明由提交历史归功于 ElonSG。",
+      "motivation": "Song 的问题 10.2 要求确定三个双字母模式的避免组合种。本题对应 1221 分量。",
+      "statement": "确定 Song 问题 10.2 的中间子问，即避免模式 1221 的 Cayley 词所构成的线序组合种。\n\n有限全序位置集上的恰秩 $k$ 词使用字母表 $[k]=\\{1,\\ldots,k\\}$ 中的每个秩。若不存在四个位置 $i<j<r<s$ 满足 $w_i=w_s<w_j=w_r$，则该词避免 1221。空词是唯一的零秩词。\n\n对长度为 $p$ 的母词 $v$，令 $B_v(t)$ 为完全落在前 $t$ 个字母内的相等字母对中最大的左端点，位置从一开始编号。前缀没有相等字母对时取零。按非空掩码插入新最小字母，并把原字母的秩都加一。若 $a,b$ 分别为第一次和最后一次插入所占的原间隙，证明插入后的词避免 1221 当且仅当 $v$ 避免 1221 且 $B_v(b)\\le a$。证明删去全部最小字母与上述插入互为逆操作，并给出与有限链的保序重标号相容的双射。\n\n在输出切口 $t$ 处，设前缀内插入了 $h$ 个最小字母。证明新轮廓值为两者的最大值，即把 $B_v(t-h)$ 搬到输出位置后的值，以及该前缀中倒数第二个最小字母的位置。搬移保持零值，$h<2$ 时第二项取零。\n\n对长度 $n$、恰秩 $k$ 和轮廓 $d$，用递推定义权重 $W_{n,k}(d)$。零秩时，零长度的空轮廓权重为一，正长度的轮廓权重为零。秩为 $k+1$ 时，对正掩码大小 $s\\le n$ 和长度 $n-s$ 的轮廓 $e$ 求和。每一项为 $W_{n-s,k}(e)$ 乘以通过 $e$ 的间隙判据并把 $e$ 转移到 $d$ 的大小为 $s$ 的掩码数。证明该权重等于相应轮廓纤维中的词数。\n\n构造形式级数，其 $x^n$ 系数为 $\\sum_{k=0}^{n}\\sum_d W_{n,k}(d)y^k/n!$。证明每个 $x^ny^k$ 系数都等于该长度和恰秩的避免词数除以 $n!$，并且令 $y=1$ 可得到不按秩细分的指数生成函数。",
+      "title": "Sebastian Song 问题 10.2 的 1221 子问：避免模式 1221 的 Cayley 词"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024525-C9BE-SongCayley1221",
+  "review_scope": {
+    "boundary_cases": "The unique rank-zero word is empty. Masks are positive for deletion. Empty or single-minimum prefixes and rank above length are accounted for.",
+    "correspondence": {
+      "conclusion": "Natural deletion and reinsertion, the extreme-gap and prefix formulas, the profile-fiber counts, and the ranked and ordinary EGF determine Cay(1221).",
+      "correspondence": "Definitions 2.1–2.2 match the domain and the forbidden quadruple. The rank sum gives the cardinality on every chain size, and Lemma 2.5 identifies the linear-order species. Relabeling is also verified directly.",
+      "definitions": "A surjection to Fin k encodes the initial alphabet of size k. The forbidden scattered subsequence has equal smaller outer letters and equal larger inner letters. The mask and B profile encode positions and prefix repetition.",
+      "hypotheses": "Position sets are finite chains. Length and rank are arbitrary nonnegative integers. The inverse deletion construction and its legality test use positive minimum multiplicity.",
+      "reviewer": "site-review-RgQnmIlntQjPDW-hjZcB26MGblKHgAC9ggf5j9_Lge0",
+      "scope": "Problem 10.2's 1221 component in all lengths and ranks, with exact recursive formal series.",
+      "source_statement": "Sebastian Song, arXiv:2612.04388v1, §10.2, printed page 21, Problem 10.2: “Determine Cay(1122), Cay(1221) and Cay(1212).” The frozen manuscript takes Cay(1221)."
+    },
+    "dependencies": "Song's Definitions 2.1–2.2 and Lemma 2.5. Target imports pinned Mathlib. The later proof uses the frozen TrureTuring Song1221 module, including minimumFiberEquiv, decompose_natural and result.",
+    "domains": "Finite linearly ordered position sets, initial rank alphabets Fin k, finite profiles and masks, rational formal power series and rational polynomial rank coefficients.",
+    "nonvacuity": "Finite recurrence from the empty state with strictly decreasing parent length and rank. Independent enumeration by rank and profile through length seven agrees. Length five gives the paper's 520.",
+    "preparer": "site-publication-2e2bec14f6570d219dba651b5d1b67d9af73509f",
+    "reviewer": "site-review-RgQnmIlntQjPDW-hjZcB26MGblKHgAC9ggf5j9_Lge0",
+    "source_sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6",
+    "target_digest": "2c37f9eac3c696f46b7d01798ca83004a735bd9e1afdb080949663119f5715de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sebastian Song"
+    ],
+    "locator": "§10.2, Problem 10.2, printed p. 21, middle component Cay(1221). Definitions 2.1–2.2 and Lemma 2.5, pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Song posed Cay(1221) in arXiv v1 and reported the length-five check in Remark 8.6. The trureturing development at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 gives the full structural recurrence and both EGF identities in Song1221.result, with the integrated proof credited to ElonSG in the repository history (315f38b7154b2e4b1c04d95d5b523d4e8095213d).",
+    "revision": "2e2bec14f6570d219dba651b5d1b67d9af73509f",
+    "sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6"
+  },
+  "source_digest": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6",
+  "sources": {
+    "README.md": {
+      "sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Order.Hom.PowersetCard\nimport Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped BigOperators\n\n\n/-- A scattered occurrence has two equal smaller outer letters and two equal larger inner letters. -/\ndef song1221Avoids {X A : Type*} [LT X] [LT A] (w : X → A) : Prop :=\n  ¬ ∃ a b c d, a < b ∧ b < c ∧ c < d ∧ w a = w d ∧ w b = w c ∧ w a < w b\n\nabbrev Song1221AvoidOn (X : Type*) [LinearOrder X] (k : ℕ) :=\n  {w : {f : X → Fin k // Function.Surjective f} // song1221Avoids w.val}\n\nabbrev Song1221AvoidRank (n k : ℕ) := Song1221AvoidOn (Fin n) k\n\n/-- A mask records the positions occupied by new minima. -/\nabbrev Song1221Mask (p s : ℕ) := Set.powersetCard (Fin (p + s)) s\n\nnoncomputable def song1221MinPosition {p s : ℕ} (m : Song1221Mask p s) : Fin s ↪o Fin (p + s) :=\n  Set.powersetCard.ofFinEmbEquiv.symm m\n\nnoncomputable def song1221OldOrder {p s : ℕ} (m : Song1221Mask p s) :\n    Fin p ≃o (m.valᶜ : Finset (Fin (p + s))) :=\n  (Fin.castOrderIso (show m.valᶜ.card = p by\n    rw [Finset.card_compl, Fintype.card_fin, m.prop]\n    omega).symm).trans (m.valᶜ.orderIsoOfFin rfl)\n\nnoncomputable def song1221OldPosition {p s : ℕ} (m : Song1221Mask p s) :\n    Fin p ↪o Fin (p + s) :=\n  OrderEmbedding.ofStrictMono (fun i => (song1221OldOrder m i).val)\n    (fun _ _ h => (song1221OldOrder m).strictMono h)\n\n/-- The gap is the number of old letters before the given minimum. -/\nnoncomputable def song1221Gap {p s : ℕ} (m : Song1221Mask p s) (a : Fin s) : ℕ :=\n  (song1221MinPosition m a).val - a.val\n\nnoncomputable def song1221Insert {p s k : ℕ} (m : Song1221Mask p s) (w : Fin p → Fin k)\n    (i : Fin (p + s)) : Fin (k + 1) :=\n  if hi : i ∈ m.val then 0 else\n    (w ((song1221OldOrder m).symm ⟨i, Finset.mem_compl.mpr hi⟩)).succ\n\ndef song1221First {s : ℕ} (hs : 0 < s) : Fin s := ⟨0, hs⟩\n\ndef song1221Last {s : ℕ} (hs : 0 < s) : Fin s := ⟨s - 1, by omega⟩\n\nnoncomputable def song1221Admissible {p s k : ℕ} (h : 0 < s) (m : Song1221Mask p s)\n    (w : Fin p → Fin k) : Prop :=\n  Set.InjOn w {i | song1221Gap m (song1221First h) ≤ i.val ∧\n    i.val < song1221Gap m (song1221Last h)}\n\nabbrev Song1221Positive (n : ℕ) := {s : Fin (n + 1) // 0 < s.val}\n\nabbrev Song1221Parts (p s k : ℕ) (h : 0 < s) :=\n  {x : Song1221AvoidRank p k × Song1221Mask p s // song1221Admissible h x.2 x.1.val.val}\n\nabbrev Song1221Decomposition (n k : ℕ) :=\n  Σ s : Song1221Positive n, Song1221Parts (n - s.val.val) s.val.val k s.prop\n\ndef song1221Relabel {X Y : Type*} [LinearOrder X] [LinearOrder Y] {k : ℕ}\n    (e : X ≃o Y) (w : Song1221AvoidOn X k) : Song1221AvoidOn Y k :=\n  ⟨⟨w.val.val ∘ e.symm, w.val.prop.comp e.symm.surjective⟩, by\n    rintro ⟨a, b, c, d, hab, hbc, hcd, he₁, he₂, hlt⟩\n    exact w.prop ⟨e.symm a, e.symm b, e.symm c, e.symm d,\n      e.symm.strictMono hab, e.symm.strictMono hbc, e.symm.strictMono hcd, he₁, he₂, hlt⟩⟩\n\n/-- The largest one-based left endpoint of an equal pair before a cut, with default zero. -/\nnoncomputable def song1221B {n : ℕ} {A : Type*} (w : Fin n → A) (t : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i : Fin n =>\n    ∃ j : Fin n, i < j ∧ j.val < t ∧ w i = w j).sup fun i => i.val + 1\n\nnoncomputable def song1221Seen {p s : ℕ} (m : Song1221Mask p s) (t : ℕ) : ℕ :=\n  (Finset.univ.filter fun a : Fin s => (song1221MinPosition m a).val < t).card\n\nnoncomputable def song1221Penultimate {p s : ℕ} (m : Song1221Mask p s) (t : ℕ) : ℕ :=\n  if h : 2 ≤ song1221Seen m t then\n    (song1221MinPosition m ⟨song1221Seen m t - 2, by\n      have hle : song1221Seen m t ≤ s := by\n        simpa only [song1221Seen, Fintype.card_fin] using Finset.card_le_univ\n          (Finset.univ.filter fun a : Fin s => (song1221MinPosition m a).val < t)\n      omega⟩).val + 1\n  else 0\n\nnoncomputable def song1221Relocate {p s : ℕ} (m : Song1221Mask p s) (x : ℕ) : ℕ :=\n  if h : 0 < x ∧ x ≤ p then (song1221OldPosition m ⟨x - 1, by omega⟩).val + 1 else 0\n\nnoncomputable def song1221OldCut {p s : ℕ} (m : Song1221Mask p s) (t : ℕ) : ℕ :=\n  (Finset.univ.filter fun i : Fin p => (song1221OldPosition m i).val < t).card\n\nnoncomputable def song1221Transition {p s : ℕ} (m : Song1221Mask p s) (d : ℕ → ℕ) (t : ℕ) : ℕ :=\n  max (song1221Relocate m (d (song1221OldCut m t))) (song1221Penultimate m t)\n\n/-- A profile has cuts zero through n and is extended by zero at larger indices. -/\ndef Song1221Profile (n : ℕ) :=\n  {d : ℕ → ℕ // (∀ t, d t ≤ n) ∧ ∀ t, n < t → d t = 0}\n\ninstance {n : ℕ} : Finite (Song1221Profile n) := by\n  let f (d : Song1221Profile n) (i : Fin (n + 1)) : Fin (n + 1) :=\n    ⟨d.val i.val, Nat.lt_succ_of_le (d.prop.1 i.val)⟩\n  apply Finite.of_injective f\n  intro x y h\n  apply Subtype.ext\n  funext t\n  by_cases ht : t < n + 1\n  · exact congrArg Fin.val (congrFun h ⟨t, ht⟩)\n  · rw [x.prop.2 t (by omega), y.prop.2 t (by omega)]\n\nnoncomputable instance {n : ℕ} : Fintype (Song1221Profile n) := Fintype.ofFinite _\n\nnoncomputable def song1221State {n : ℕ} {A : Type*} (w : Fin n → A) : Song1221Profile n :=\n  ⟨fun t => if t ≤ n then song1221B w t else 0, by\n    constructor\n    · intro t\n      change (if t ≤ n then song1221B w t else 0) ≤ n\n      split\n      · classical\n        unfold song1221B\n        exact Finset.sup_le fun i _ => i.isLt\n      · exact Nat.zero_le _\n    · intro t ht\n      simp [Nat.not_le_of_gt ht]⟩\n\nabbrev Song1221Eligible {n : ℕ} (s : Song1221Positive n)\n    (e : Song1221Profile (n - s.val.val)) (d : Song1221Profile n) :=\n  {m : Song1221Mask (n - s.val.val) s.val.val //\n    e.val (song1221Gap m (song1221Last s.prop)) ≤ song1221Gap m (song1221First s.prop) ∧\n    ∀ t : Fin (n + 1), song1221Transition m e.val t.val = d.val t.val}\n\nabbrev Song1221Fiber {n : ℕ} (k : ℕ) (d : Song1221Profile n) :=\n  {w : Song1221AvoidRank n k // song1221State w.val.val = d}\n\n/-- Rank zero contributes one empty word. Each later rank uses the legal transitions. -/\nnoncomputable def song1221Weight : (n k : ℕ) → Song1221Profile n → ℕ :=\n  fun n k => Nat.rec\n    (motive := fun _ => (j : ℕ) → Song1221Profile j → ℕ)\n    (fun j _ => if j = 0 then 1 else 0)\n    (fun _ prev j d => ∑ s : Song1221Positive j, ∑ e : Song1221Profile (j - s.val.val),\n      prev (j - s.val.val) e * Nat.card (Song1221Eligible s e d)) k n\n\nnoncomputable def song1221RankCount (n k : ℕ) : ℕ :=\n  ∑ d : Song1221Profile n, song1221Weight n k d\n\nnoncomputable def song1221RankedEGF : PowerSeries (Polynomial ℚ) :=\n  PowerSeries.mk fun n => ∑ k ∈ Finset.range (n + 1),\n    Polynomial.monomial k ((song1221RankCount n k : ℚ) / (n.factorial : ℚ))\n\nnoncomputable def song1221EGF : PowerSeries ℚ :=\n  PowerSeries.map (Polynomial.evalRingHom 1) song1221RankedEGF\n\n/-- A natural minimum-deletion equivalence, specified by its reinsertion map. -/\nnoncomputable def song1221NaturalDeletion : Prop :=\n  ∃ delete : ∀ (X : Type) [LinearOrder X] [Fintype X] (k : ℕ),\n      Song1221AvoidOn X (k + 1) ≃ Song1221Decomposition (Fintype.card X) k,\n    (∀ (X : Type) [LinearOrder X] [Fintype X] (k : ℕ)\n        (q : Song1221Decomposition (Fintype.card X) k)\n        (i : Fin (Fintype.card X - q.1.val.val + q.1.val.val)),\n      let h := Nat.sub_add_cancel (Nat.le_of_lt_succ q.1.val.isLt)\n      ((delete X k).symm q).val.val (Fintype.orderIsoFinOfCardEq X h.symm i) =\n        song1221Insert q.2.val.2 q.2.val.1.val.val i) ∧\n    (∀ {X Y : Type} [LinearOrder X] [LinearOrder Y] [Fintype X] [Fintype Y]\n        (e : X ≃o Y) (k : ℕ) (w : Song1221AvoidOn X (k + 1)),\n      delete Y k (song1221Relabel e w) =\n        Equiv.cast (congrArg (fun n => Song1221Decomposition n k) (Fintype.card_congr e.toEquiv))\n          (delete X k w))\n\ndef wishpool_target_prop : Prop :=\n    song1221NaturalDeletion ∧\n    (∀ {p s k : ℕ} (hs : 0 < s) (m : Song1221Mask p s) (v : Fin p → Fin k),\n      song1221Avoids (song1221Insert m v) ↔ song1221Avoids v ∧\n        song1221B v (song1221Gap m (song1221Last hs)) ≤ song1221Gap m (song1221First hs)) ∧\n    (∀ {p s k : ℕ} (m : Song1221Mask p s) (v : Fin p → Fin k) {t : ℕ}, t ≤ p + s →\n      song1221B (song1221Insert m v) t =\n        max (song1221Relocate m (song1221B v (t - song1221Seen m t))) (song1221Penultimate m t)) ∧\n    (∀ (n k : ℕ) (d : Song1221Profile n),\n      Nat.card (Song1221Fiber (k + 1) d) =\n        ∑ s : Song1221Positive n, ∑ e : Song1221Profile (n - s.val.val),\n          Nat.card (Song1221Fiber k e) * Nat.card (Song1221Eligible s e d)) ∧\n    (∀ (n k : ℕ) (d : Song1221Profile n), song1221Weight n k d = Nat.card (Song1221Fiber k d)) ∧\n    (∀ n k : ℕ, (PowerSeries.coeff n song1221RankedEGF).coeff k =\n      (Nat.card (Song1221AvoidRank n k) : ℚ) / (n.factorial : ℚ)) ∧\n    (∀ n : ℕ, PowerSeries.coeff n song1221EGF =\n      (Nat.card (Σ k : Fin (n + 1), Song1221AvoidRank n k.val) : ℚ) / (n.factorial : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "2c37f9eac3c696f46b7d01798ca83004a735bd9e1afdb080949663119f5715de"
+  },
+  "target_id": "proposition"
+}

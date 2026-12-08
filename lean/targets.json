@@ -24,6 +24,30 @@
           "value": "自然重建给出任意有限链上的组合种。前缀轮廓保留了逐恰秩递推计数所需的信息，并确定按秩细分及按秩求和的两个形式指数生成函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique rank-zero word is empty. Masks are positive for deletion. Empty or single-minimum prefixes and rank above length are accounted for.",
+        "correspondence": {
+          "conclusion": "Natural deletion and reinsertion, the extreme-gap and prefix formulas, the profile-fiber counts, and the ranked and ordinary EGF determine Cay(1221).",
+          "correspondence": "Definitions 2.1–2.2 match the domain and the forbidden quadruple. The rank sum gives the cardinality on every chain size, and Lemma 2.5 identifies the linear-order species. Relabeling is also verified directly.",
+          "definitions": "A surjection to Fin k encodes the initial alphabet of size k. The forbidden scattered subsequence has equal smaller outer letters and equal larger inner letters. The mask and B profile encode positions and prefix repetition.",
+          "hypotheses": "Position sets are finite chains. Length and rank are arbitrary nonnegative integers. The inverse deletion construction and its legality test use positive minimum multiplicity.",
+          "reviewer": "site-review-RgQnmIlntQjPDW-hjZcB26MGblKHgAC9ggf5j9_Lge0",
+          "scope": "Problem 10.2's 1221 component in all lengths and ranks, with exact recursive formal series.",
+          "source_statement": "Sebastian Song, arXiv:2612.04388v1, §10.2, printed page 21, Problem 10.2: “Determine Cay(1122), Cay(1221) and Cay(1212).” The frozen manuscript takes Cay(1221)."
+        },
+        "dependencies": "Song's Definitions 2.1–2.2 and Lemma 2.5. Target imports pinned Mathlib. The later proof uses the frozen TrureTuring Song1221 module, including minimumFiberEquiv, decompose_natural and result.",
+        "domains": "Finite linearly ordered position sets, initial rank alphabets Fin k, finite profiles and masks, rational formal power series and rational polynomial rank coefficients.",
+        "evidence": {
+          "audit_sha256": "e06a8ce4c1c21a66b5b2882ed1164d645151a90fa48f9b801e6c575691003b63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81ac61debc0dc429298beb70139370fb50c9b72e5239557829f5351d1d8b97eb"
+        },
+        "nonvacuity": "Finite recurrence from the empty state with strictly decreasing parent length and rank. Independent enumeration by rank and profile through length seven agrees. Length five gives the paper's 520.",
+        "preparer": "site-publication-2e2bec14f6570d219dba651b5d1b67d9af73509f",
+        "reviewer": "site-review-RgQnmIlntQjPDW-hjZcB26MGblKHgAC9ggf5j9_Lge0",
+        "source_sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6",
+        "target_digest": "2c37f9eac3c696f46b7d01798ca83004a735bd9e1afdb080949663119f5715de"
+      },
       "source": {
         "authors": [
           "Sebastian Song"
@@ -34,7 +58,7 @@
         "revision": "2e2bec14f6570d219dba651b5d1b67d9af73509f",
         "sha256": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c37f9eac3c696f46b7d01798ca83004a735bd9e1afdb080949663119f5715de"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At rank zero the only possible domain is empty. With fewer than four positions the forbidden configuration has no witness.",
+      "clause": "exact_rank_domain",
+      "conclusion": "This is precisely the 1221-avoidance condition under Definitions 2.1 and 2.2.",
+      "definitions": "The initial alphabet [k] is represented by Fin k via subtracting one. Song1221AvoidOn requires surjectivity and song1221Avoids forbids the exact scattered equality and strict-order configuration.",
+      "dependencies": "Original paper Definitions 2.1–2.2 and the frozen definitions song1221Avoids and Song1221AvoidOn.",
+      "hypotheses": "A ranked Cayley word uses the whole initial alphabet.",
+      "nonvacuity": "The ranked word 1221 is forbidden while every word using a single letter avoids 1221.",
+      "quantifiers": "All finite linearly ordered position sets and all nonnegative exact ranks.",
+      "scope_and_credit": "Sebastian Song posed this avoidance-species question in Problem 10.2, printed page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting a rank-one word leaves rank zero and the empty parent. At length zero both sides of the positive-rank equivalence are empty.",
+      "clause": "natural_deletion",
+      "conclusion": "The inverse reconstructs the entire word, and deletion commutes with order isomorphisms after transport of the chain length.",
+      "definitions": "The output is indexed by minimum multiplicity and consists of the shortened ranked avoider and its admissible position mask. The inverse is specified pointwise by song1221Insert.",
+      "dependencies": "Song1221.minimumFiberEquiv and Song1221.decompose_natural at the fixed TrureTuring revision, with the inverse checked in the candidate adapter.",
+      "hypotheses": "The rank is k+1. All minima are deleted, and order coordinates are assigned by the unique increasing enumeration.",
+      "nonvacuity": "A nonempty constant word gives the empty parent and an all-position mask. The decay in length and rank is strict.",
+      "quantifiers": "Every finite totally ordered position set, every positive exact rank and every order isomorphism of such sets.",
+      "scope_and_credit": "This theorem is the structural solution of the Cay(1221) component. The integrated Lean proof is credited to ElonSG in the TrureTuring history.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one minimum or equal extreme gaps the interval is empty and the gap test holds.",
+      "clause": "gap_test",
+      "conclusion": "An occurrence either uses only old letters or uses minima as the equal outer pair. The latter case exists exactly when two equal old letters lie in the half-open old interval between the extreme gaps, equivalently B_v(b)>a.",
+      "definitions": "B is the largest one-based left endpoint of an equal pair in the prefix. The extreme gaps count old positions before the first and last minima.",
+      "dependencies": "Song1221.avoids_insertMin_iff and Song1221.distinctFactor_iff_B_le.",
+      "hypotheses": "At least one new minimum is inserted. Old ranks are shifted up by one.",
+      "nonvacuity": "Inserting minima at both ends of a repeated pair creates 1221. A mask occupying one gap cannot create an occurrence using the minima.",
+      "quantifiers": "Every parent length and rank, every positive mask size, every mask, and every parent word.",
+      "scope_and_credit": "This criterion addresses 1221 with equal larger inner letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second contribution is zero for h<2, and both contributions vanish at cut zero.",
+      "clause": "prefix_transition",
+      "conclusion": "An equal pair uses either two old letters or two new minima. Their maximal left endpoints are the relocated old profile and the penultimate new minimum respectively.",
+      "definitions": "The old prefix has t-h letters. The increasing map from old positions to output positions relocates one-based endpoints and keeps zero fixed.",
+      "dependencies": "Song1221.B_insertMin_cut and the decomposition of the output cut into old and minimum positions.",
+      "hypotheses": "The cut is at most the output length, and h counts exactly the new minima in its prefix.",
+      "nonvacuity": "A mask with two minima can increase the profile even if the old prefix has distinct letters.",
+      "quantifiers": "All parent words, all masks and every output cut from zero through the output length.",
+      "scope_and_credit": "The transition gives the prefix profile needed by the exact recurrence for Cay(1221).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique length-zero profile has weight one at rank zero. Positive lengths have weight zero at rank zero. Impossible profiles have count zero.",
+      "clause": "profile_fiber_recurrence",
+      "conclusion": "Splitting the output fiber by s and parent profile produces a disjoint union of parent fibers times eligible masks. Rank induction equates the recursive weights with the actual cardinalities.",
+      "definitions": "The finite profile space records values on cuts 0 through n and is zero outside that range. An eligible mask passes the gap test on the parent profile and yields the prescribed output at every cut.",
+      "dependencies": "Song1221.profile_recurrence, rank_zero and weight_eq_card. The recurrence follows from the same deletion equivalence and the gap and prefix lemmas.",
+      "hypotheses": "At positive rank the mask size s satisfies 0<s≤n. A recurrence summand uses the parent length n-s and rank k when the output rank is k+1.",
+      "nonvacuity": "Each transition decreases the length and rank and has finitely many candidates. At length five the six rank counts are 0, 1, 24, 135, 240, 120.",
+      "quantifiers": "Every length n, exact rank k and every bounded length-n profile d.",
+      "scope_and_credit": "All lengths and profiles are covered by the fixed upstream proof, including profiles that are unrealizable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one. A surjection Fin n → Fin k does not exist for k>n, so both sides vanish there.",
+      "clause": "ranked_egf",
+      "conclusion": "The coefficient at x^n y^k equals the number of exact-rank-k avoiders of length n divided by n factorial.",
+      "definitions": "The coefficients are polynomials over Q in the rank variable. Each rank count sums the recursive profile weights and is divided by n factorial.",
+      "dependencies": "Song1221.rankCount_eq_card and Song1221.coeff_avoidanceEGF.",
+      "hypotheses": "The rank polynomial sums over k from zero through n.",
+      "nonvacuity": "The coefficient at x^5 y^2 is 24/120.",
+      "quantifiers": "All nonnegative degrees n and rank degrees k.",
+      "scope_and_credit": "This refines the 1221 count by exact rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word supplies the constant coefficient one.",
+      "clause": "ordinary_egf",
+      "conclusion": "The ordinary avoidance EGF has precisely all Cay(1221) coefficients, which determine the linear-order species up to isomorphism by Lemma 2.5.",
+      "definitions": "Evaluate the rank polynomial at one. The count on the right is the cardinality of the disjoint union of exact ranks from zero through n.",
+      "dependencies": "Song1221.coeff_unrankedEGF and Song's Lemma 2.5 on generating series of linear-order species.",
+      "hypotheses": "Each Cayley word has a unique rank in that range, including the empty word of rank zero.",
+      "nonvacuity": "The count at length five is 520, as in Remark 8.6.",
+      "quantifiers": "The identity is coefficientwise for every nonnegative length n, with a disjoint union over ranks zero through n at each length.",
+      "scope_and_credit": "The all-degree recursive EGF answers the 1221 component at the stated scope. The fixed Lean development is credited separately from Song's original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81ac61debc0dc429298beb70139370fb50c9b72e5239557829f5351d1d8b97eb",
+  "repository": "lean4human/L4H-20261208-024525-C9BE-SongCayley1221",
+  "reviewer_operation": "site-review-RgQnmIlntQjPDW-hjZcB26MGblKHgAC9ggf5j9_Lge0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1221 component asks to determine the linear-order species. The target proves a natural decomposition on arbitrary finite chains and an explicit finite recurrence for every length, rank and prefix profile, initialized at the empty word. Summation over profiles and ranks yields every normalized coefficient. By Song's Lemma 2.5 this specifies the species up to isomorphism. Song's source was open at v1. The subsequent full structural proof and coefficient identities are documented at the fixed TrureTuring revision and recompiled with the exact target adapter.",
+  "source_digest": "c7eab9b93eb964f45bf20b1a365243f21af4dc78ca82cb9da5734f51a66d1be6",
+  "target_id": "proposition"
+}
